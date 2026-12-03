@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WuTape — Producer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #344E2D;
+      --green-deep: #24371F;
+      --bg-light: #F3F3F1;
+      --bg-card: #FFFFFF;
+      --black: #121212;
+      --pure-black: #000000;
+      --white: #FFFFFF;
+      --off-white: #EAEAE6;
+      --gray-mid: #96938E;
+      --gray-border: #D4D4D0;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --slide-speed: 0.9s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--pure-black);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Viewport & Deck Container */
+    #viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #deck {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--slide-speed) var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .slide {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 4.5vh, 52px) clamp(32px, 5.5vw, 84px);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Staggered Entrance Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.78s var(--ease-out-expo),
+        transform 0.85s var(--ease-out-expo);
+      transition-delay: calc(var(--d, 0) * 110ms + 160ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92) translateY(18px);
+      transition:
+        opacity 0.8s var(--ease-out-expo),
+        transform 0.9s var(--ease-out-expo);
+      transition-delay: calc(var(--d, 0) * 110ms + 180ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-line {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.85s var(--ease-out-expo);
+      transition-delay: calc(var(--d, 0) * 110ms + 100ms);
+      will-change: transform;
+    }
+
+    .slide.is-active .reveal,
+    .slide.is-active .reveal-scale {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide.is-active .reveal-line {
+      transform: scaleX(1);
+    }
+
+    /* Top Hairline Header shared across slides */
+    .top-rule {
+      width: 100%;
+      height: 1.5px;
+      background-color: currentColor;
+      opacity: 0.75;
+    }
+
+    /* =========================================
+       SLIDE 1: COVER / ABOUT ME
+       ========================================= */
+    .slide-1 {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .s1-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s1-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s1-top-bar .top-rule {
+      flex: 1;
+      margin-right: 16px;
+      background-color: var(--white);
+    }
+
+    .sparkle-circle {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--white);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .s1-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 4px;
+    }
+
+    .s1-about-outline {
+      font-family: 'Courier Prime', monospace;
+      font-size: clamp(3rem, 6.2vw, 5.4rem);
+      font-weight: 700;
+      line-height: 0.92;
+      color: transparent;
+      -webkit-text-stroke: 1.6px var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .s1-portfolio-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .s1-center {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      my: auto;
+    }
+
+    .s1-bio-ko {
+      font-size: clamp(1.05rem, 1.55vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.58;
+      letter-spacing: -0.02em;
+      color: var(--off-white);
+      word-break: keep-all;
+    }
+
+    .s1-bio-en {
+      font-family: 'Courier Prime', monospace;
+      font-size: clamp(0.95rem, 1.32vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--off-white);
+      text-align: right;
+    }
+
+    .s1-avatar {
+      width: clamp(92px, 10vw, 132px);
+      height: clamp(92px, 10vw, 132px);
+      display: grid;
+      place-items: center;
+    }
+
+    .s1-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .s1-contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .s1-contact-text {
+      font-family: 'Courier Prime', monospace;
+      font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .copy-email {
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.45);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-email:hover {
+      opacity: 0.8;
+      border-bottom-color: #fff;
+    }
+
+    .diamond-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 16px);
+      grid-template-rows: repeat(2, 16px);
+      gap: 4px;
+    }
+
+    .diamond {
+      width: 12px;
+      height: 12px;
+      background-color: var(--white);
+      transform: rotate(45deg);
+      margin: 2px;
+    }
+
+    /* =========================================
+       SLIDE 2: PRODUCER IDENTITY
+       ========================================= */
+    .slide-2 {
+      background-color: var(--bg-light);
+      color: var(--black);
+    }
+
+    .s2-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s2-hero-banner {
+      background-color: var(--green-dark);
+      border-radius: 26px;
+      padding: clamp(22px, 3.2vh, 34px) clamp(26px, 3.5vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .s2-banner-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.7rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--off-white);
+    }
+
+    .s2-pill-badge {
+      background-color: var(--pure-black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+      font-weight: 500;
+      padding: 10px 26px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .s2-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 26px);
+      flex: 1;
+      max-height: 430px;
+      margin: clamp(14px, 2.2vh, 24px) 0;
+    }
+
+    .identity-card {
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      padding: clamp(22px, 3vh, 34px) clamp(20px, 2.2vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+
+    .identity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(52, 78, 45, 0.09);
+    }
+
+    .card-num {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.4rem, 3.6vw, 3.3rem);
+      color: var(--green-dark);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .card-heading {
+      font-size: clamp(1.2rem, 1.65vw, 1.52rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: clamp(0.88rem, 1.05vw, 1rem);
+      line-height: 1.58;
+      color: #2B2B2B;
+      word-break: keep-all;
+    }
+
+    .s2-footer-bar {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+      font-weight: 500;
+    }
+
+    .asterisk-spin {
+      animation: slowSpin 18s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================
+       SLIDE 3: SELECTED WORKS (TRACKS & AUDIO)
+       ========================================= */
+    .slide-3-works {
+      background-color: var(--bg-light);
+      color: var(--black);
+    }
+
+    .sw-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sw-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 6px;
+    }
+
+    .sw-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .sw-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      color: var(--green-dark);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+    }
+
+    .sw-subtitle {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+      font-weight: 700;
+      color: var(--black);
+      opacity: 0.7;
+    }
+
+    .sw-role-pill {
+      background-color: var(--green-dark);
+      color: var(--white);
+      font-size: clamp(0.82rem, 1vw, 0.95rem);
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2.2vw, 28px);
+      margin: clamp(14px, 2.4vh, 26px) 0;
+      align-items: stretch;
+    }
+
+    .track-card {
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      padding: clamp(20px, 2.6vh, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.035);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+
+    .track-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 38px rgba(52, 78, 45, 0.1);
+    }
+
+    .track-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .track-index {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.7rem;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .spotify-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .spotify-ext-link:hover {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .track-title {
+      font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+      font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      line-height: 1.2;
+    }
+
+    .track-artist {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .track-credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .credit-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-light);
+      color: #2B2B2B;
+    }
+
+    .spotify-embed-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #191414;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .spotify-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 152px;
+      border: 0;
+    }
+
+    .sw-footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #555;
+      padding-top: 4px;
+    }
+
+    /* =========================================
+       SLIDE 4: TARGET ANALYSIS (FORMER SLIDE 3)
+       ========================================= */
+    .slide-3 {
+      background-color: var(--bg-light);
+      color: var(--black);
+    }
+
+    .s3-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s3-sub-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      font-weight: 700;
+      padding-top: 2px;
+    }
+
+    .s3-mega-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.2rem, 6.8vw, 6.2rem);
+      color: var(--green-dark);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin-top: 2px;
+    }
+
+    .s3-main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      my: auto;
+    }
+
+    .s3-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .s3-col-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--pure-black);
+    }
+
+    .s3-points {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: clamp(0.98rem, 1.32vw, 1.22rem);
+      font-weight: 700;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    /* Venn Diagram */
+    .venn-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: clamp(230px, 31vh, 300px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .venn-circle {
+      position: absolute;
+      width: clamp(200px, 26vh, 265px);
+      height: clamp(200px, 26vh, 265px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      font-weight: 700;
+      color: var(--white);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .venn-left {
+      left: 6%;
+      background-color: var(--pure-black);
+      justify-content: flex-start;
+      padding-left: clamp(26px, 3.2vw, 42px);
+      z-index: 1;
+    }
+
+    .venn-right {
+      right: 6%;
+      background-color: rgba(52, 78, 45, 0.92);
+      border: 2px solid var(--white);
+      justify-content: flex-end;
+      padding-right: clamp(26px, 3.2vw, 42px);
+      z-index: 2;
+      mix-blend-mode: normal;
+    }
+
+    .venn-wrap:hover .venn-left {
+      transform: translateX(-6px);
+    }
+
+    .venn-wrap:hover .venn-right {
+      transform: translateX(6px);
+    }
+
+    .s3-bottom-banner {
+      border-top: 1.5px solid var(--black);
+      border-bottom: 1.5px solid var(--black);
+      padding: 16px 12px;
+      text-align: center;
+      font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    /* =========================================
+       SLIDE 5: PROCESS & COMMUNICATION (FORMER SLIDE 4)
+       ========================================= */
+    .slide-4 {
+      background-color: var(--bg-light);
+      color: var(--black);
+    }
+
+    .s4-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s4-title-banner {
+      background-color: var(--green-dark);
+      color: var(--white);
+      border-radius: 26px;
+      padding: clamp(20px, 3vh, 32px);
+      text-align: center;
+      font-size: clamp(1.6rem, 3.1vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .s4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(14px, 1.8vw, 24px);
+      flex: 1;
+      max-height: 410px;
+      margin: clamp(14px, 2vh, 22px) 0;
+    }
+
+    .process-card {
+      background-color: var(--bg-card);
+      border-radius: 26px;
+      padding: clamp(20px, 2.6vh, 28px) clamp(16px, 1.8vw, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+
+    .process-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(52, 78, 45, 0.09);
+    }
+
+    .step-pill {
+      width: 100%;
+      border: 3.5px solid var(--green-dark);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.95rem, 1.25vw, 1.18rem);
+      font-weight: 800;
+      color: var(--pure-black);
+      margin-bottom: clamp(20px, 3vh, 32px);
+      background-color: var(--white);
+    }
+
+    .step-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: clamp(0.88rem, 1.05vw, 1rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: #242424;
+      word-break: keep-all;
+    }
+
+    .s4-footer-bar {
+      background-color: var(--green-dark);
+      color: var(--white);
+      padding: 15px 24px;
+      text-align: center;
+      font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================
+       SLIDE 6: CLOSING / NEXT (FORMER SLIDE 5)
+       ========================================= */
+    .slide-5 {
+      background-color: var(--bg-light);
+      color: var(--black);
+      padding: clamp(28px, 4.5vh, 48px) clamp(32px, 5vw, 76px);
+    }
+
+    .s5-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(28px, 4.5vw, 64px);
+      width: 100%;
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .s5-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .s5-top-box {
+      border: 1.5px solid var(--black);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s5-top-box span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .s5-mid-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--pure-black);
+    }
+
+    .s5-bottom-box {
+      border: 1.5px solid var(--black);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s5-bottom-tag {
+      font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+      font-weight: 800;
+      color: var(--pure-black);
+    }
+
+    .s5-contact-lines {
+      font-family: 'Courier Prime', monospace;
+      font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    .s5-contact-lines .copy-email {
+      border-bottom-color: rgba(0, 0, 0, 0.35);
+    }
+
+    /* Right Collage Panel */
+    .s5-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      background-color: var(--white);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .collage-cell {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cell 1: Top Left - Motion silhouette & musical staff */
+    .cell-1 {
+      background: linear-gradient(180deg, #ECECE8 0%, #D9D9D4 100%);
+    }
+
+    /* Cell 2: Top Right - Architectural perspective + dark block */
+    .cell-2 {
+      background: linear-gradient(135deg, #F6F6F4 0%, #D8D8D2 100%);
+    }
+
+    .cell-2-dark-block {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 58%;
+      height: 58%;
+      background-color: #242424;
+    }
+
+    /* Cell 3: Bottom Left - Warm grey block + radial waveform */
+    .cell-3 {
+      background-color: var(--white);
+    }
+
+    .cell-3-grey-block {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 60%;
+      height: 60%;
+      background-color: #96938E;
+    }
+
+    /* Cell 4: Bottom Right - Windy grass field + music note */
+    .cell-4 {
+      background: linear-gradient(180deg, #F7F7F5 0%, #7C8768 48%, #2E3822 100%);
+    }
+
+    /* Center NEXT Pill Overlay */
+    .next-pill-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: var(--white);
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      letter-spacing: 0.14em;
+      padding: 6px 34px 4px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      z-index: 5;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .next-pill-badge:hover {
+      background-color: var(--green-dark);
+      color: var(--white);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* =========================================
+       NAVIGATION HUD & FULLSCREEN CONTROL
+       ========================================= */
+    .nav-hud {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 8px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.22);
+      backdrop-filter: blur(8px);
+      transition: background 0.3s ease;
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .nav-dot.active {
+      background: #FFFFFF;
+      transform: scale(1.3);
+    }
+
+    .nav-hud.light-theme {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-hud.light-theme .nav-dot {
+      border-color: var(--black);
+    }
+
+    .nav-hud.light-theme .nav-dot.active {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .bottom-controls {
+      position: fixed;
+      bottom: 14px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.3s ease;
+    }
+
+    .bottom-controls.light-theme {
+      color: rgba(18, 18, 18, 0.75);
+    }
+
+    .key-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      opacity: 0.82;
+      transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .key-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+      background-color: rgba(128, 128, 128, 0.14);
+    }
+
+    .fullscreen-btn {
+      padding: 0 11px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .fullscreen-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--pure-black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .s1-center {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 18px;
+      }
+      .s1-bio-en {
+        text-align: left;
+      }
+      .s1-avatar {
+        width: 72px;
+        height: 72px;
+      }
+      .s2-cards, .s4-grid, .sw-grid {
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow-y: auto;
+      }
+      .s3-main-grid, .s5-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .venn-wrap {
+        height: 190px;
+      }
+      .venn-circle {
+        width: 165px;
+        height: 165px;
+      }
+      .s5-collage {
+        min-height: 220px;
+      }
+      .fullscreen-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="viewport">
+    <main id="deck">
+
+      <!-- =====================================
+           SLIDE 1: COVER / ABOUT ME
+           ===================================== -->
+      <section class="slide slide-1 is-active" data-theme="dark" aria-label="Slide 1: About Me">
+        <div class="slide-inner">
+          <header class="s1-header">
+            <div class="s1-top-bar">
+              <div class="top-rule reveal-line" style="--d: 0"></div>
+              <div class="sparkle-circle reveal-scale" style="--d: 1" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C12.4 7.8 16.2 11.6 22 12C16.2 12.4 12.4 16.2 12 22C11.6 16.2 7.8 12.4 2 12C7.8 11.6 11.6 7.8 12 2Z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+            </div>
+            <div class="s1-title-row">
+              <h1 class="s1-about-outline reveal" style="--d: 1">About me</h1>
+              <span class="s1-portfolio-tag reveal" style="--d: 2">Portfolio</span>
+            </div>
+          </header>
+
+          <div class="s1-center">
+            <p class="s1-bio-ko reveal" style="--d: 3">
+              저는 해외 아티스트들과 협업하며 다져진 글로벌 사운드 감각과 실시간 소통 역량을 갖춘 프로듀서 WuTape입니다.
+            </p>
+
+            <div class="s1-avatar reveal-scale" style="--d: 4" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="40" r="21" stroke="#FFFFFF" stroke-width="5.5"/>
+                <path d="M22 104C22 81.9086 39.0132 64 60 64C80.9868 64 98 81.9086 98 104" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <p class="s1-bio-en reveal" style="--d: 5">
+              I am a producer who combines global sound sensibilities with real-time communication skills, shaped by working closely with international artists—I’m WuTape
+            </p>
+          </div>
+
+          <footer class="s1-footer">
+            <div class="top-rule reveal-line" style="--d: 6"></div>
+            <div class="s1-contact-row">
+              <div class="s1-contact-text reveal" style="--d: 7">
+                <div>e-mail: <span class="copy-email" data-copy="tedotheoeuvre@gmail.com" title="클릭하여 이메일 복사">tedotheoeuvre@gmail.com</span></div>
+                <div>instagram: @wutape</div>
+              </div>
+              <div class="diamond-grid reveal-scale" style="--d: 8" aria-hidden="true">
+                <span class="diamond"></span><span class="diamond"></span><span class="diamond"></span><span class="diamond"></span>
+                <span class="diamond"></span><span class="diamond"></span><span class="diamond"></span><span class="diamond"></span>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SLIDE 2: PRODUCER IDENTITY
+           ===================================== -->
+      <section class="slide slide-2" data-theme="light" aria-label="Slide 2: Producer Identity">
+        <div class="slide-inner">
+          <header class="s2-header">
+            <div class="top-rule reveal-line" style="--d: 0"></div>
+            <div class="s2-hero-banner reveal" style="--d: 1">
+              <h2 class="s2-banner-title">Producer Identity</h2>
+              <span class="s2-pill-badge">Who I Am</span>
+            </div>
+          </header>
+
+          <div class="s2-cards">
+            <article class="identity-card reveal" style="--d: 2">
+              <div>
+                <div class="card-num">01</div>
+                <h3 class="card-heading">실전 글로벌 협업력</h3>
+              </div>
+              <div class="card-body">
+                <p>북미 및 유럽 아티스트·프로듀서들과의 다수 앨범·싱글 협업 및 라이선싱 실무 경험 보유</p>
+                <p>통역이나 중개 없이 영어로 직접 소통하며 해외 현지 씬의 트렌드를 실시간으로 흡수·구현하는 실행력</p>
+              </div>
+            </article>
+
+            <article class="identity-card reveal" style="--d: 3">
+              <div>
+                <div class="card-num">02</div>
+                <h3 class="card-heading">디렉팅 및 비주얼 감각</h3>
+              </div>
+              <div class="card-body">
+                <p>독립 영화 음악 작곡·디렉팅 및 협업 경험</p>
+                <p>곡의 기승전결과 비주얼 컨셉까지 함께 그리는 입체적 프로듀싱</p>
+              </div>
+            </article>
+
+            <article class="identity-card reveal" style="--d: 4">
+              <div>
+                <div class="card-num">03</div>
+                <h3 class="card-heading">소통 및 피드백 속도</h3>
+              </div>
+              <div class="card-body">
+                <p>초·중·고 대상 음악·디지털 미디어 워크숍을 직접 기획하고 이끌며, 서로 다른 배경의 상대와도 빠르게 합의점을 찾는 번역·설명력을 체득</p>
+                <p>레이블 협업 과정에서도 막연한 레퍼런스 공유만으로 작업 의도를 정확히 맞춰 피드백 속도와 수정 효율을 끌어올림</p>
+              </div>
+            </article>
+          </div>
+
+          <footer class="s2-footer-bar reveal" style="--d: 5">
+            <span>프로듀서 WuTape입니다.</span>
+            <svg class="asterisk-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 1V23M1 12H23M4.22 4.22L19.78 19.78M19.78 4.22L4.22 19.78M6.5 2.47L17.5 21.53M21.53 6.5L2.47 17.5" stroke="#000000" stroke-width="2.2"/>
+            </svg>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SLIDE 3: SELECTED WORKS (TRACKS & AUDIO)
+           ===================================== -->
+      <section class="slide slide-3-works" data-theme="light" aria-label="Slide 3: Selected Works">
+        <div class="slide-inner">
+          <header class="sw-header">
+            <div class="top-rule reveal-line" style="--d: 0"></div>
+            <div class="sw-title-bar">
+              <div class="sw-title-group reveal" style="--d: 1">
+                <h2 class="sw-title">Selected Works</h2>
+                <span class="sw-subtitle">Discography &amp; Credits</span>
+              </div>
+              <div class="sw-role-pill reveal" style="--d: 2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2C12.4 7.8 16.2 11.6 22 12C16.2 12.4 12.4 16.2 12 22C11.6 16.2 7.8 12.4 2 12C7.8 11.6 11.6 7.8 12 2Z" fill="#FFFFFF"/>
+                </svg>
+                <span>All Tracks — 작곡 · 편곡 · 프로듀싱 (Produced by WuTape)</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="sw-grid">
+            <!-- Track 1 -->
+            <article class="track-card reveal" style="--d: 2">
+              <div>
+                <div class="track-meta-top">
+                  <span class="track-index">01</span>
+                  <a class="spotify-ext-link" href="https://open.spotify.com/track/7Bik21ZpDGUn0Eo6c1Xavb?si=6b8dea544d7243bd" target="_blank" rel="noopener noreferrer">
+                    SPOTIFY ↗
+                  </a>
+                </div>
+                <div class="track-info" style="margin-top: 12px;">
+                  <h3 class="track-title">Color Baby (feat. Rsieh Raxan)</h3>
+                  <div class="track-artist">JULY ON</div>
+                  <div class="track-credits">
+                    <span class="credit-chip">Composition</span>
+                    <span class="credit-chip">Arrangement</span>
+                    <span class="credit-chip">Producing</span>
+                  </div>
+                </div>
+              </div>
+              <div class="spotify-embed-wrap">
+                <iframe
+                  title="JULY ON - Color Baby (feat. Rsieh Raxan) Spotify Player"
+                  src="https://open.spotify.com/embed/track/7Bik21ZpDGUn0Eo6c1Xavb?utm_source=generator&theme=0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy">
+                </iframe>
+              </div>
+            </article>
+
+            <!-- Track 2 -->
+            <article class="track-card reveal" style="--d: 3">
+              <div>
+                <div class="track-meta-top">
+                  <span class="track-index">02</span>
+                  <a class="spotify-ext-link" href="https://open.spotify.com/track/0rSpnbJwcRfwcTs8W55yXA?si=27d935c2fe6e4f81" target="_blank" rel="noopener noreferrer">
+                    SPOTIFY ↗
+                  </a>
+                </div>
+                <div class="track-info" style="margin-top: 12px;">
+                  <h3 class="track-title">lose control</h3>
+                  <div class="track-artist">Leftii, NAVE</div>
+                  <div class="track-credits">
+                    <span class="credit-chip">Composition</span>
+                    <span class="credit-chip">Arrangement</span>
+                    <span class="credit-chip">Producing</span>
+                  </div>
+                </div>
+              </div>
+              <div class="spotify-embed-wrap">
+                <iframe
+                  title="Leftii, NAVE - lose control Spotify Player"
+                  src="https://open.spotify.com/embed/track/0rSpnbJwcRfwcTs8W55yXA?utm_source=generator&theme=0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy">
+                </iframe>
+              </div>
+            </article>
+
+            <!-- Track 3 -->
+            <article class="track-card reveal" style="--d: 4">
+              <div>
+                <div class="track-meta-top">
+                  <span class="track-index">03</span>
+                  <a class="spotify-ext-link" href="https://open.spotify.com/track/0osYMpHun9Yi9M9SRvzYXG?si=43eab72b0d0d4579" target="_blank" rel="noopener noreferrer">
+                    SPOTIFY ↗
+                  </a>
+                </div>
+                <div class="track-info" style="margin-top: 12px;">
+                  <h3 class="track-title">DRT FREESTYLE</h3>
+                  <div class="track-artist">0siggy, Fresh Air, Rei</div>
+                  <div class="track-credits">
+                    <span class="credit-chip">Composition</span>
+                    <span class="credit-chip">Arrangement</span>
+                    <span class="credit-chip">Producing</span>
+                  </div>
+                </div>
+              </div>
+              <div class="spotify-embed-wrap">
+                <iframe
+                  title="0siggy, Fresh Air, Rei - DRT FREESTYLE Spotify Player"
+                  src="https://open.spotify.com/embed/track/0osYMpHun9Yi9M9SRvzYXG?utm_source=generator&theme=0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy">
+                </iframe>
+              </div>
+            </article>
+          </div>
+
+          <footer class="sw-footer-note reveal" style="--d: 5">
+            <span>플레이어 재생 버튼을 눌러 각 트랙을 바로 감상하실 수 있습니다.</span>
+            <span>Role: 작곡 · 편곡 · 프로듀싱 전담</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SLIDE 4: TARGET ANALYSIS
+           ===================================== -->
+      <section class="slide slide-3" data-theme="light" aria-label="Slide 4: Target Analysis">
+        <div class="slide-inner">
+          <header class="s3-header">
+            <div class="top-rule reveal-line" style="--d: 0"></div>
+            <div class="s3-sub-labels reveal" style="--d: 1">
+              <span>WuTape</span>
+              <span>PORTFOLIO</span>
+            </div>
+            <h2 class="s3-mega-title reveal" style="--d: 2">Target Analysis</h2>
+          </header>
+
+          <div class="s3-main-grid">
+            <!-- Left Column: AT AREA -->
+            <div class="s3-col">
+              <h3 class="s3-col-title reveal" style="--d: 3">AT AREA</h3>
+              <div class="s3-points reveal" style="--d: 4">
+                <p>그루비룸을 필두로 던, 제미나이 등 독보적 캐릭터의 아티스트 라인업 구축.</p>
+                <p>음악 뿐만 아니라 패션, 아트워크, 영상 비주얼도 하나의 브랜드처럼 설계.</p>
+              </div>
+              <div class="venn-wrap reveal-scale" style="--d: 5" aria-label="AT AREA and WuTape Synergy Diagram">
+                <div class="venn-circle venn-left">AT AREA</div>
+                <div class="venn-circle venn-right">WuTape</div>
+              </div>
+            </div>
+
+            <!-- Right Column: WuTape -->
+            <div class="s3-col">
+              <h3 class="s3-col-title reveal" style="--d: 4">WuTape</h3>
+              <div class="s3-points reveal" style="--d: 5">
+                <p>해외 아티스트들과 실전 협업 경험을 바탕으로 글로벌 청취층에 반응하는 사운드 제작</p>
+                <p>외부 해외 프로듀서, 탑라이너와의 원활한 co-writing 브릿지 역할</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-bottom-banner reveal" style="--d: 6">
+            AREA가 가진 독보적인 아티스트 캐릭터 위에 글로벌씬과 동기화 된 트렌디한 사운드를 더해 글로벌 파급력 극대화
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SLIDE 5: PROCESS & COMMUNICATION
+           ===================================== -->
+      <section class="slide slide-4" data-theme="light" aria-label="Slide 5: Process and Communication">
+        <div class="slide-inner">
+          <header class="s4-header">
+            <div class="top-rule reveal-line" style="--d: 0"></div>
+            <h2 class="s4-title-banner reveal" style="--d: 1">작업 프로세스 및 커뮤니케이션</h2>
+          </header>
+
+          <div class="s4-grid">
+            <article class="process-card reveal" style="--d: 2">
+              <div class="step-pill">A&amp;R Briefing</div>
+              <div class="step-desc">
+                <p>아티스트별 차기 앨범 컨셉 및 비주얼 레퍼런스 공유</p>
+                <p>사운드 방향성 1:1 싱크</p>
+              </div>
+            </article>
+
+            <article class="process-card reveal" style="--d: 3">
+              <div class="step-pill">Fast Demo Pitch</div>
+              <div class="step-desc">
+                <p>브리핑 후 3-5일 이내<br/>맞춤형 데모 2~3곡 제안<br/>발매 수준 러프믹스 제공</p>
+              </div>
+            </article>
+
+            <article class="process-card reveal" style="--d: 4">
+              <div class="step-pill">Agile Revision</div>
+              <div class="step-desc">
+                <p>A&amp;R 및 아티스트 피드백 즉각 반영</p>
+                <p>송폼, 편곡 디테일 수정 및 보컬 조율</p>
+              </div>
+            </article>
+
+            <article class="process-card reveal" style="--d: 5">
+              <div class="step-pill">Final Stems</div>
+              <div class="step-desc">
+                <p>최종 사운드 밸런싱 완료</p>
+                <p>클린 스템 및 트랙 아웃 정리 납품</p>
+              </div>
+            </article>
+          </div>
+
+          <footer class="s4-footer-bar reveal" style="--d: 6">
+            빠른 턴어라운드 &amp; 직관적 해석
+          </footer>
+        </div>
+      </section>
+
+      <!-- =====================================
+           SLIDE 6: CLOSING / CONTACT
+           ===================================== -->
+      <section class="slide slide-5" data-theme="light" aria-label="Slide 6: Contact and Closing">
+        <div class="s5-grid">
+          <div class="s5-left">
+            <div class="s5-top-box reveal" style="--d: 0">
+              <span>WUTAPE</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2C12.4 7.8 16.2 11.6 22 12C16.2 12.4 12.4 16.2 12 22C11.6 16.2 7.8 12.4 2 12C7.8 11.6 11.6 7.8 12 2Z" fill="#000000"/>
+              </svg>
+            </div>
+
+            <h2 class="s5-mid-title reveal" style="--d: 1">
+              Process &amp;<br/>Communication
+            </h2>
+
+            <div class="s5-bottom-box reveal" style="--d: 2">
+              <div class="s5-bottom-tag">해외 Co-Writing &amp; 영어 소통</div>
+              <div class="s5-contact-lines">
+                <div>e-mail: <span class="copy-email" data-copy="tedotheoeuvre@gmail.com" title="클릭하여 이메일 복사">tedotheoeuvre@gmail.com</span></div>
+                <div>instagram: @wutape</div>
+              </div>
+              <div class="s5-bottom-tag" style="margin-top: 4px;">깔끔한 데이터 및 권리 정리</div>
+            </div>
+          </div>
+
+          <!-- Editorial 2x2 Visual Collage -->
+          <div class="s5-collage reveal-scale" style="--d: 3">
+            <!-- Top Left: Flowing musical notation & monochrome silhouette -->
+            <div class="collage-cell cell-1">
+              <svg width="100%" height="100%" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E5E5E0"/>
+                    <stop offset="100%" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="260" fill="url(#sky1)"/>
+                <!-- Flowing Musical Staff Curves -->
+                <path d="M-10 40 C 70 30, 140 75, 220 125" stroke="#333" stroke-width="1" fill="none" opacity="0.65"/>
+                <path d="M-10 48 C 70 38, 140 83, 220 133" stroke="#333" stroke-width="1" fill="none" opacity="0.65"/>
+                <path d="M-10 56 C 70 46, 140 91, 220 141" stroke="#333" stroke-width="1" fill="none" opacity="0.65"/>
+                <path d="M-10 64 C 70 54, 140 99, 220 149" stroke="#333" stroke-width="1" fill="none" opacity="0.65"/>
+                <!-- Stylized Music Notes -->
+                <circle cx="85" cy="52" r="4" fill="#1A1A1A"/>
+                <line x1="89" y1="52" x2="89" y2="30" stroke="#1A1A1A" stroke-width="1.8"/>
+                <circle cx="135" cy="76" r="4" fill="#1A1A1A"/>
+                <line x1="139" y1="76" x2="139" y2="54" stroke="#1A1A1A" stroke-width="1.8"/>
+                <circle cx="178" cy="105" r="4" fill="#1A1A1A"/>
+                <line x1="182" y1="105" x2="182" y2="82" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Artistic Silhouette -->
+                <path d="M165 260 C 165 180, 185 135, 235 128 C 280 122, 315 150, 320 205 L 320 260 Z" fill="#232323"/>
+                <ellipse cx="268" cy="122" rx="44" ry="48" fill="#161616"/>
+              </svg>
+            </div>
+
+            <!-- Top Right: Architectural pathway + Dark square -->
+            <div class="collage-cell cell-2">
+              <svg width="100%" height="100%" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice">
+                <polygon points="0,95 165,155 165,260 0,260" fill="#63665C"/>
+                <polygon points="0,165 165,175 165,260 0,260" fill="#8C8982"/>
+                <line x1="0" y1="165" x2="165" y2="175" stroke="#3A3A36" stroke-width="3"/>
+                <path d="M120 0 C 135 70, 155 120, 210 155" stroke="#D2D2CC" stroke-width="18" fill="none" opacity="0.7"/>
+              </svg>
+              <div class="cell-2-dark-block"></div>
+            </div>
+
+            <!-- Bottom Left: Warm grey block + Acoustic resonance waves -->
+            <div class="collage-cell cell-3">
+              <div class="cell-3-grey-block"></div>
+              <svg width="100%" height="100%" viewBox="0 0 320 260" style="position:relative; z-index:2;">
+                <circle cx="160" cy="130" r="95" stroke="#181818" stroke-width="0.9" fill="none" opacity="0.55"/>
+                <circle cx="160" cy="130" r="72" stroke="#181818" stroke-width="0.9" fill="none" opacity="0.65"/>
+                <circle cx="160" cy="130" r="48" stroke="#181818" stroke-width="1" fill="none" opacity="0.75"/>
+                <circle cx="160" cy="130" r="26" stroke="#181818" stroke-width="1.1" fill="none" opacity="0.85"/>
+                <line x1="160" y1="10" x2="160" y2="250" stroke="#181818" stroke-width="0.8" opacity="0.5"/>
+                <line x1="25" y1="130" x2="295" y2="130" stroke="#181818" stroke-width="1.2"/>
+                <!-- Soundwave spikes -->
+                <path d="M55 130 L72 118 L84 142 L98 96 L112 162 L126 70 L138 188 L150 52 L160 205 L172 68 L186 175 L200 102 L215 148 L232 116 L252 130" stroke="#000000" stroke-width="2.4" fill="none"/>
+              </svg>
+            </div>
+
+            <!-- Bottom Right: Atmospheric field + Eighth note emblem -->
+            <div class="collage-cell cell-4">
+              <svg width="100%" height="100%" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice">
+                <ellipse cx="160" cy="135" rx="34" ry="105" stroke="#FFFFFF" stroke-width="6" fill="none" opacity="0.92"/>
+                <ellipse cx="146" cy="152" rx="11" ry="15" transform="rotate(-18 146 152)" fill="#FFFFFF"/>
+                <ellipse cx="174" cy="144" rx="11" ry="15" transform="rotate(-18 174 144)" fill="#FFFFFF"/>
+                <rect x="153" y="92" width="5" height="60" fill="#FFFFFF"/>
+                <rect x="181" y="84" width="5" height="60" fill="#FFFFFF"/>
+                <polygon points="153,92 186,84 186,96 153,104" fill="#FFFFFF"/>
+              </svg>
+            </div>
+
+            <!-- Center NEXT Badge -->
+            <button type="button" class="next-pill-badge" id="nextLoopBtn" title="첫 슬라이드로 돌아가기">NEXT</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Side Navigation Dots -->
+  <nav class="nav-hud" id="navHud" aria-label="슬라이드 인디케이터">
+    <button type="button" class="nav-dot active" data-slide="0" aria-label="1페이지: About me"></button>
+    <button type="button" class="nav-dot" data-slide="1" aria-label="2페이지: Producer Identity"></button>
+    <button type="button" class="nav-dot" data-slide="2" aria-label="3페이지: Selected Works"></button>
+    <button type="button" class="nav-dot" data-slide="3" aria-label="4페이지: Target Analysis"></button>
+    <button type="button" class="nav-dot" data-slide="4" aria-label="5페이지: 작업 프로세스"></button>
+    <button type="button" class="nav-dot" data-slide="5" aria-label="6페이지: Contact"></button>
+  </nav>
+
+  <!-- Bottom Keyboard & Fullscreen Controls -->
+  <div class="bottom-controls" id="bottomControls">
+    <span id="slideCounter">01 / 06</span>
+    <button type="button" class="key-btn" id="btnUp" title="이전 슬라이드 (↑)">↑</button>
+    <button type="button" class="key-btn" id="btnDown" title="다음 슬라이드 (↓)">↓</button>
+    <button type="button" class="key-btn fullscreen-btn" id="btnFullscreen" title="전체화면 전환 (F)" aria-label="전체화면 전환">
+      <svg id="fsIconEnter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+      <svg id="fsIconExit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+      </svg>
+      <span class="fullscreen-label" id="fsLabel">FULLSCREEN</span>
+    </button>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="toast" role="status" aria-live="polite">이메일 주소가 복사되었습니다</div>
+
+  <script>
+    (function () {
+      const deck = document.getElementById('deck');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.nav-dot'));
+      const navHud = document.getElementById('navHud');
+      const bottomControls = document.getElementById('bottomControls');
+      const slideCounter = document.getElementById('slideCounter');
+      const btnUp = document.getElementById('btnUp');
+      const btnDown = document.getElementById('btnDown');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const fsIconEnter = document.getElementById('fsIconEnter');
+      const fsIconExit = document.getElementById('fsIconExit');
+      const fsLabel = document.getElementById('fsLabel');
+      const nextLoopBtn = document.getElementById('nextLoopBtn');
+      const toast = document.getElementById('toast');
+
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      let isAnimating = false;
+      const lockDuration = 820;
+
+      function updateHUD(index) {
+        const currentSlide = slides[index];
+        const isLight = currentSlide.dataset.theme === 'light';
+
+        navHud.classList.toggle('light-theme', isLight);
+        bottomControls.classList.toggle('light-theme', isLight);
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+
+        const formattedCurrent = String(index + 1).padStart(2, '0');
+        const formattedTotal = String(totalSlides).padStart(2, '0');
+        slideCounter.textContent = `${formattedCurrent} / ${formattedTotal}`;
+      }
+
+      function goToSlide(targetIndex) {
+        if (isAnimating) return;
+        if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentIndex) return;
+
+        isAnimating = true;
+        const prevIndex = currentIndex;
+        currentIndex = targetIndex;
+
+        deck.style.transform = `translate3d(0, -${currentIndex * 100}vh, 0)`;
+
+        slides[currentIndex].classList.remove('is-active');
+        void slides[currentIndex].offsetWidth;
+        slides[currentIndex].classList.add('is-active');
+
+        updateHUD(currentIndex);
+
+        setTimeout(() => {
+          slides[prevIndex].classList.remove('is-active');
+          isAnimating = false;
+        }, lockDuration);
+      }
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          goToSlide(currentIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          goToSlide(currentIndex - 1);
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2000);
+      }
+
+      function updateFullscreenUI() {
+        const isFs = Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.msFullscreenElement
+        );
+        fsIconEnter.style.display = isFs ? 'none' : 'block';
+        fsIconExit.style.display = isFs ? 'block' : 'none';
+        fsLabel.textContent = isFs ? 'EXIT FULLSCREEN' : 'FULLSCREEN';
+        btnFullscreen.title = isFs ? '전체화면 종료 (ESC / F)' : '전체화면 전환 (F)';
+      }
+
+      function toggleFullscreen() {
+        const docEl = document.documentElement;
+        const isFs = Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.msFullscreenElement
+        );
+
+        if (!isFs) {
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+          if (req) {
+            Promise.resolve(req.call(docEl)).catch(() => {
+              showToast('브라우저 보안 설정으로 전체화면이 제한되었습니다.');
+            });
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exit) {
+            Promise.resolve(exit.call(document)).catch(() => {});
+          }
+        }
+      }
+
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', updateFullscreenUI);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            toggleFullscreen();
+          }
+        }
+      });
+
+      let wheelAccumulator = 0;
+      let wheelResetTimer = null;
+
+      window.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (isAnimating) return;
+
+        wheelAccumulator += e.deltaY;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => {
+          wheelAccumulator = 0;
+        }, 140);
+
+        if (Math.abs(wheelAccumulator) >= 45) {
+          if (wheelAccumulator > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+          wheelAccumulator = 0;
+        }
+      }, { passive: false });
+
+      let touchStartY = 0;
+      window.addEventListener('touchstart', (e) => {
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        const deltaY = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(deltaY) > 45) {
+          if (deltaY > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.slide);
+          goToSlide(idx);
+        });
+      });
+
+      btnUp.addEventListener('click', prevSlide);
+      btnDown.addEventListener('click', nextSlide);
+
+      if (nextLoopBtn) {
+        nextLoopBtn.addEventListener('click', () => goToSlide(0));
+      }
+
+      document.querySelectorAll('.copy-email').forEach((el) => {
+        el.addEventListener('click', () => {
+          const text = el.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast('이메일 주소가 복사되었습니다: ' + text);
+            });
+          }
+        });
+      });
+
+      updateHUD(0);
+      updateFullscreenUI();
+    })();
+  </script>
+</body>
+</html>
